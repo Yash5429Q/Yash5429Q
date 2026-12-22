@@ -1,0 +1,57 @@
+name: Refresh public activity
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '31 2 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/activity.yml'
+      - 'scripts/activity.py'
+
+permissions:
+  contents: write
+
+concurrency: profile-activity
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate activity graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/activity.py
+
+      - name: Publish activity graph
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          export GIT_INDEX_FILE="$RUNNER_TEMP/chart-index"
+          git read-tree --empty
+          git add -f activity.svg
+          tree=$(git write-tree)
+
+          if git ls-remote --exit-code origin refs/heads/profile-data > /dev/null; then
+            git fetch --depth=1 origin refs/heads/profile-data
+            test "$(git ls-tree --name-only FETCH_HEAD)" = "activity.svg"
+
+            if [ "$tree" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+              exit 0
+            fi
+
+            commit=$(git commit-tree "$tree" -p FETCH_HEAD -m "Refresh public activity")
+          else
+            commit=$(git commit-tree "$tree" -m "Create public activity chart")
+          fi
+
+          git push origin "$commit:refs/heads/profile-data"
