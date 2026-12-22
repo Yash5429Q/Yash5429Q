@@ -1,38 +1,50 @@
-<img src="./assets/signal.svg" width="100%" alt="Yash Verma • Cybersecurity and Software Development • KL University, CSE 2027 • India">
+<img src="./assets/identity.svg" width="100%" alt="Yash Verma • Cybersecurity and software development • KL University CSE 2027 • Open to remote internships">
 
-<p align="center">
-<a href="https://github.com/Yash5429Q?tab=repositories"><img width="30%" alt="Repositories" src="./assets/repos.svg"></a>&nbsp;
-<a href="#public-activity"><img width="30%" alt="Activity" src="./assets/history.svg"></a>&nbsp;
-<a href="mailto:2300033567cseh@gmail.com"><img width="30%" alt="Email me" src="./assets/contact.svg"></a>
-</p>
+<p align="center"><a href="https://github.com/Yash5429Q?tab=repositories"><img src="./assets/repos.svg" width="32%" alt="Repositories"></a> <a href="#security-lab"><img src="./assets/play.svg" width="32%" alt="Play the lab"></a> <a href="mailto:2300033567cseh@gmail.com"><img src="./assets/mail.svg" width="32%" alt="Email Yash"></a></p>
 
-<p>Hi, I’m Yash. I’m exploring how to catch network threats without sharing raw traffic. I’m also open to remote cybersecurity internships in India.</p>
-
-<h2>Security lab</h2>
-
-<details open>
-<summary><strong>01 &nbsp; Federated threat detection</strong> &nbsp; · &nbsp; Final-year capstone</summary>
-<p>Can three organizations train a shared threat detector while keeping their network records local?</p>
-<p>My team and I built a prototype where each organization trains its own model and sends updates to a central server. We tested how detection changes when each organization sees a different mix of attacks.</p>
-<p><code>Python</code> <code>PyTorch</code> <code>Federated learning</code></p>
-</details>
+<img src="./assets/project.svg" width="100%" alt="Federated threat detection with Python and PyTorch. Three organizations train one model while keeping raw data local.">
 
 <details>
-<summary><strong>02 &nbsp; Try a detection challenge</strong> &nbsp; · &nbsp; 30 seconds</summary>
-<p>A detector sees 990 normal connections and 10 attacks. It labels every connection as normal. Its accuracy is 99%. Would you deploy it?</p>
-<details>
-<summary><strong>Reveal the answer</strong></summary>
-<p>No. It missed all 10 attacks, so its attack recall is 0%. That’s why I check recall for each threat type alongside the false alarm rate.</p>
-</details>
+<summary><strong>Explore the experiment</strong></summary>
+<p>For my final-year capstone, my team and I compared training with similar traffic across organizations against training with different attack patterns at each one. We tracked false alarms and recall by threat type to see which attacks the model missed.</p>
 </details>
 
+<img src="./assets/tools.svg" width="100%" alt="Python, C++, TypeScript, React, Node.js, MySQL and Git">
+
+<a name="security-lab"></a>
+
+<img src="./assets/lab.svg" width="100%" alt="Can you spot the risk? Play three rounds by opening an answer.">
+
+<p><strong>01 / Detection</strong> &nbsp; A model labels all 1,000 connections safe. Ten were attacks. Which metric is zero?</p>
 <details>
-<summary><strong>03 &nbsp; My toolkit</strong> &nbsp; · &nbsp; Languages, frameworks and tools</summary>
-<p><strong>Languages</strong> &nbsp; Python · C · C++ · TypeScript · SQL</p>
-<p><strong>Development</strong> &nbsp; React · Node.js · MySQL · Git · Playwright</p>
-<p><strong>Currently learning</strong> &nbsp; Cloud security and data structures</p>
+<summary><code>A</code> &nbsp;Accuracy</summary>
+<p><strong>Try again.</strong> It got 990 normal connections right, so accuracy is 99%. It caught zero of ten attacks.</p>
+</details>
+<details>
+<summary><code>B</code> &nbsp;Attack recall</summary>
+<p><strong>Correct.</strong> It got 990 normal connections right, so accuracy is 99%. It caught zero of ten attacks.</p>
 </details>
 
-## Public activity
+<p><strong>02 / Permissions</strong> &nbsp; A dashboard only reads reports. Which access should its account have?</p>
+<details>
+<summary><code>A</code> &nbsp;Read only the reports it needs</summary>
+<p><strong>Correct.</strong> Limiting access to the required reports reduces the impact of a compromised account.</p>
+</details>
+<details>
+<summary><code>B</code> &nbsp;Full database access</summary>
+<p><strong>Try again.</strong> Limiting access to the required reports reduces the impact of a compromised account.</p>
+</details>
+
+<p><strong>03 / Privacy</strong> &nbsp; The training records stay local. Does that alone guarantee privacy?</p>
+<details>
+<summary><code>A</code> &nbsp;Yes, the records never leave</summary>
+<p><strong>Try again.</strong> Updates can still reveal patterns from training data. Keeping records local is only one layer of protection.</p>
+</details>
+<details>
+<summary><code>B</code> &nbsp;No, model updates may reveal information</summary>
+<p><strong>Correct.</strong> Updates can still reveal patterns from training data. Keeping records local is only one layer of protection.</p>
+</details>
+
+<img src="./assets/events.svg" width="100%" alt="Public activity">
 
 <a href="https://github.com/Yash5429Q?tab=repositories"><img width="100%" alt="Recent public GitHub events — open my repositories" src="https://raw.githubusercontent.com/Yash5429Q/Yash5429Q/profile-data/activity.svg"></a>
